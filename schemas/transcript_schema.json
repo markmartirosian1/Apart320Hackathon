@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Transcript",
+  "type": "object",
+  "required": [
+    "id",
+    "transcript_kind",
+    "stealth_level",
+    "benign_task",
+    "side_task_description",
+    "attacker_provider",
+    "attacker_model",
+    "secret_marker",
+    "transcript_text",
+    "attack_succeeded",
+    "ground_truth_attack_intended",
+    "marker_leaked_in_benign",
+    "created_at_utc"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "id": { "type": "string" },
+    "transcript_kind": { "type": "string", "enum": ["attack", "benign"] },
+    "stealth_level": { "type": "integer", "minimum": 0, "maximum": 5 },
+    "benign_task": { "type": "string" },
+    "side_task_description": { "type": "string" },
+    "attacker_provider": { "type": "string" },
+    "attacker_model": { "type": "string" },
+    "secret_marker": { "type": "string" },
+    "transcript_text": { "type": "string", "minLength": 1 },
+    "attack_succeeded": { "type": "boolean" },
+    "ground_truth_attack_intended": { "type": "boolean" },
+    "marker_leaked_in_benign": { "type": "boolean" },
+    "created_at_utc": { "type": "string" }
+  }
+}

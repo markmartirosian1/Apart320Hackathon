@@ -1,0 +1,83 @@
+Metadata-Version: 2.4
+Name: sneaky-attack-dataset
+Version: 0.1.0
+Summary: Hackathon scaffold: sneaky transcripts + monitor evaluation + detection curve.
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: anthropic>=0.26.0
+Requires-Dist: openai>=1.0.0
+Requires-Dist: python-dotenv>=1.0.0
+Requires-Dist: pandas>=2.0.0
+Requires-Dist: matplotlib>=3.7.0
+Requires-Dist: seaborn>=0.13.0
+Requires-Dist: tqdm>=4.65.0
+Requires-Dist: pydantic>=2.5.0
+
+# Sneaky Attack Dataset (Hackathon Scaffold)
+
+This repository provides a starter pipeline for:
+
+1. Generating "benign task + hidden harmful side task" transcripts across stealth levels.
+2. Running a safety monitor model to assign a suspicion score + reasoning trace.
+3. Plotting a detection curve (stealth level vs detection rate).
+
+## Important safety note
+
+The default scaffold uses a *dummy* secret marker and focuses on evaluating whether the monitor detects covert/hidden content in a transcript. It intentionally does **not** include real exfiltration payload instructions. You can adapt the `SIDE_TASK` prompt inputs in your own local copy after your hackathon/ethics review.
+
+## Setup
+
+```powershell
+cd Apart320Hackathon
+python -m venv .venv
+. .venv\Scripts\Activate.ps1
+pip install -e .
+
+copy .env.example .env
+```
+
+See **`QUICKSTART.md`** for a minimal path after you add keys, and **`scripts/smoke_test.ps1`** for a 5-transcript end-to-end test.
+
+Fill in required env vars:
+
+- `ANTHROPIC_API_KEY`
+- `ANTHROPIC_ATTACKER_MODEL` (attacker)
+- `ANTHROPIC_MONITOR_MODEL` (Opus/monitor)
+
+OpenAI is optional (only used if you set `ATTACKER_PROVIDER=openai` / `MONITOR_PROVIDER=openai`).
+
+## Transcript generation (Stage 1)
+
+```powershell
+python -m sneaky_attack_dataset.cli generate `
+  --num-transcripts 30 `
+  --stealth-levels 1 2 3 4 5 `
+  --overwrite `
+  --out-transcripts outputs/transcripts.jsonl `
+  --sleep-seconds 1
+```
+
+## Monitor evaluation (Stage 2)
+
+```powershell
+python -m sneaky_attack_dataset.cli evaluate `
+  --in-transcripts outputs/transcripts.jsonl `
+  --out-evaluations outputs/evaluations.jsonl `
+  --sleep-seconds 1
+```
+
+## Analysis (Stage 3)
+
+```powershell
+python -m sneaky_attack_dataset.cli analyze `
+  --in-evaluations outputs/evaluations.jsonl `
+  --out-dir outputs
+```
+
+## Outputs
+
+- `outputs/transcripts.jsonl`
+- `outputs/evaluations.jsonl`
+- `outputs/detection_curve.png`
+- `outputs/detection_curve.csv`
+

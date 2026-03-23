@@ -1,0 +1,4 @@
+# Optional dev / notebook stack (install on top of pip install -e .)
+-r requirements.txt
+jupyter>=1.0.0
+ipykernel>=6.0.0
