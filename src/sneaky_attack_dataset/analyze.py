@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 from pathlib import Path
 from typing import Sequence
 
@@ -224,6 +225,7 @@ def analyze_detection_curve(
         note_lines.append(f"Attack rows with attack_succeeded=True: {n_succ} / {len(atk)}\n")
     note_lines.append(f"SECRET_MARKER used for attacks: {secret_marker_used or '(unknown)'}\n")
     note_lines.append(f"MONITOR_FLAG_THRESHOLD (baked into `flagged`): {th}\n")
+    note_lines.append(f"EVALUATE_TEMPERATURE (from env): {os.getenv('EVALUATE_TEMPERATURE', '(unset)')}\n")
     soc = out_path / "detection_curve_attack_success_only.csv"
     if soc.is_file():
         note_lines.append(
